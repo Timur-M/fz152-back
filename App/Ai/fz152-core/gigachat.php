@@ -60,7 +60,7 @@ function fz_giga_token( $force = false ) {
 	if ( '' === $key ) {
 		return new WP_Error( 'no_key', 'Ключ авторизации GigaChat не задан' );
 	}
-	$scope = (string) get_option( 'fz_giga_scope', 'GIGACHAT_API_CORP' );
+	$scope = (string) get_option( 'fz_giga_scope', 'GIGACHAT_API_PERS' );
 	$res   = wp_remote_post( FZ_GIGA_OAUTH, fz_giga_http_args( array(
 		'timeout' => 30,
 		'headers' => array(
@@ -69,7 +69,7 @@ function fz_giga_token( $force = false ) {
 			'RqUID'         => wp_generate_uuid4(),
 			'Authorization' => 'Basic ' . preg_replace( '/^Basic\s+/i', '', $key ),
 		),
-		'body'    => array( 'scope' => isset( fz_giga_scopes()[ $scope ] ) ? $scope : 'GIGACHAT_API_CORP' ),
+		'body'    => array( 'scope' => isset( fz_giga_scopes()[ $scope ] ) ? $scope : 'GIGACHAT_API_PERS' ),
 	) ) );
 	if ( is_wp_error( $res ) ) {
 		return new WP_Error( 'retry', 'Нет связи с сервером авторизации GigaChat: ' . $res->get_error_message() );
