@@ -80,6 +80,7 @@ function fz152_check( $host, $kind = 'pd152', $operator = array(), $use_ai = tru
 		'ai_error' => (string) ( $c['result']['ai_error'] ?? '' ),
 		'ai_src'   => $c['src'],
 	);
+	file_put_contents(__DIR__.'../../../../public/main.log','use_ai = '.$use_ai.', enabled = '.fz_ai_enabled()."\r\n");
 	if ( $c['aiv'] ) {
 		$out['ai']      = $c['aiv'];
 		$out['ai_mode'] = 'verdict';
