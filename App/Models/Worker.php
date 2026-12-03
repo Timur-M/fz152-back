@@ -34,11 +34,12 @@ class Worker extends Base
         $prices = Balance::get_prices();
 
         $options = array( 'fz_ai_provider' => 'gigachat', 'fz_giga_key' => getenv( 'GIGACHAT_AUTH_KEY' ) );
+        file_put_contents(__DIR__.'../../../public/main.log',json_encode($options)."\r\n",FILE_APPEND);
         $storage_dir = __DIR__ . '../../../public/storage';
         fz152_init( array(
 			'options'     => $options,
 			'storage_dir' => $storage_dir ? $storage_dir : __DIR__ . '/var',
-			'logger'      => function ( $msg ) { file_put_contents(__DIR__.'../../../public/main.log',$msg."\r\n");},
+			'logger'      => function ( $msg ) { file_put_contents(__DIR__.'../../../public/main.log',$msg."\r\n",FILE_APPEND);},
 		) );
 
         foreach($jobs as $j){
