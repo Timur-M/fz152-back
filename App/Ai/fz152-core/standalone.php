@@ -532,11 +532,11 @@ if ( ! function_exists( 'wp_remote_request' ) ) {
 		$body = curl_exec( $ch );
 		if ( false === $body ) {
 			$err = curl_error( $ch );
-			curl_close( $ch );
+			//curl_close( $ch );
 			return new WP_Error( 'http_request_failed', $err );
 		}
 		$code = (int) curl_getinfo( $ch, CURLINFO_RESPONSE_CODE );
-		curl_close( $ch );
+		//curl_close( $ch );
 		return array( 'headers' => $resp_headers, 'body' => $body, 'response' => array( 'code' => $code, 'message' => '' ), 'cookies' => array() );
 	}
 }

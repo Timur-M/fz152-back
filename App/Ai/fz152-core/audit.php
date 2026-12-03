@@ -164,7 +164,7 @@ function sg_fetch( $url, $verify = true, $max_body = 65536, $extra_headers = arr
 		$errno  = curl_errno( $ch );
 		$error  = curl_error( $ch );
 		$status = (int) curl_getinfo( $ch, CURLINFO_RESPONSE_CODE );
-		curl_close( $ch );
+		//curl_close( $ch );
 
 		if ( $errno && 23 !== $errno ) { // 23 — мы сами прервали чтение тела
 			throw new RuntimeException( $error );

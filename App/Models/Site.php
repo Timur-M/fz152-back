@@ -69,7 +69,11 @@ class Site extends Base
         } 
 
         if(isset($post['worker_last_check'])){
-            $last_checks = json_decode($site['last_checks'],true);
+            if($site['last_checks']){
+                $last_checks = json_decode($site['last_checks'],true);
+            } else {
+                $last_checks = [];
+            }
             $last_checks[$post['check_type']] = $post['worker_last_check'];
             $upd[] = ' last_checks = :last_checks ';
             $bind['last_checks'] = json_encode($last_checks);
