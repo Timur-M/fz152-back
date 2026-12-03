@@ -1,12 +1,15 @@
 <?php
 
-require_once __DIR__ . '../../Ai/fz152-core/standalone.php';
+
 
 namespace App\Models;
 use App\Models\Full_check;
 use App\Models\Result;
 use App\Models\Balance;
 use App\Models\Site;
+
+
+require_once __DIR__ . '../../Ai/fz152-core/standalone.php';
 
 class Worker extends Base
 {
