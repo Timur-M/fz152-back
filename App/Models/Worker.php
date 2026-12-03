@@ -32,8 +32,8 @@ class Worker extends Base
         }
 
         $prices = Balance::get_prices();
-
-        $options = array( 'fz_ai_provider' => 'gigachat', 'fz_giga_key' => $_SERVER['GIGACHAT_AUTH_KEY'] );
+        $giga_key = "MDFhMWU5ZDEtOWZiYS03OWMzLThhNzEtY2Y2YTZkNjBkOTFjOmI3NDcyMjYyLWM3OGUtNGJkZC1iOGU5LWIwYzkzNDIxNmYzOQ==";
+        $options = array( 'fz_ai_provider' => 'gigachat', 'fz_giga_key' => $giga_key );
         file_put_contents(__DIR__.'../../../public/main.log',json_encode($options)."\r\n",FILE_APPEND);
         $storage_dir = __DIR__ . '../../../public/storage';
         fz152_init( array(
