@@ -155,7 +155,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
 				file_put_contents(__DIR__.'../../../../public/main.log','----ERROR----'.json_encode([
 					'code' => $code,
 					'msg' => $message,
-					'data' => $data.
+					'data' => $data,
 				],JSON_UNESCAPED_UNICODE)."\r\n",FILE_APPEND);
 			}
 		}
