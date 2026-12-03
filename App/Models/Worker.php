@@ -38,7 +38,7 @@ class Worker extends Base
         fz152_init( array(
 			'options'     => $options,
 			'storage_dir' => $storage_dir ? $storage_dir : __DIR__ . '/var',
-			'logger'      => NULL,
+			'logger'      => function ( $msg ) { file_put_contents(__DIR__.'../../../public/main.log',$msg."\r\n");},
 		) );
 
         foreach($jobs as $j){
