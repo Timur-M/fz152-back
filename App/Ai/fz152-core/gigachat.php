@@ -113,6 +113,7 @@ function fz_giga_request( $body, $timeout = 180, $session = '' ) {
 			'headers' => $headers,
 			'body'    => wp_json_encode( $body, JSON_UNESCAPED_UNICODE ),
 		) ) );
+		file_put_contents(__DIR__.'../../../../public/main.log','----OUT----'.json_encode($res,JSON_UNESCAPED_UNICODE)."\r\n",FILE_APPEND);
 		if ( is_wp_error( $res ) ) {
 			return new WP_Error( 'retry', 'Нет связи с GigaChat: ' . $res->get_error_message() );
 		}
