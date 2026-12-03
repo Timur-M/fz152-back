@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '../../Ai/fz152-core/standalone.php';
+
 namespace App\Models;
 use App\Models\Full_check;
 use App\Models\Result;
@@ -28,14 +30,25 @@ class Worker extends Base
 
         $prices = Balance::get_prices();
 
+        $options = array( 'fz_ai_provider' => 'gigachat', 'fz_giga_key' => getenv( 'GIGACHAT_AUTH_KEY' ) );
+        $storage_dir = __DIR__ . '../../../public/storage';
+        fz152_init( array(
+			'options'     => $options,
+			'storage_dir' => $storage_dir ? $storage_dir : __DIR__ . '/var',
+			'logger'      => NULL,
+		) );
+
         foreach($jobs as $j){
             $s = $site[$j['site_id']];
             if($j['check_type'] == '152'){
-                $result = Full_check::fz_run_pd_full($s['url'],$s['inn']);
+                //$result = Full_check::fz_run_pd_full($s['url'],$s['inn']);
+                $operator = array( 'name' => 'ООО «Ромашка»', 'inn' => $s['inn'] );
+                $result = fz152_check( $s['url'], 'pd152', $operator );
                 $amount = $prices['152'];
             }
             if($j['check_type'] == 'sec'){
                 $result = Full_check::fz_run_security_full($s['url']);
+                $result = fz152_check( $s['url'], 'security', [] );
                 $amount = $prices['sec'];
             }
             if(!empty($result)){
