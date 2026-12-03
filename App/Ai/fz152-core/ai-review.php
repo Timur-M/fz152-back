@@ -33,7 +33,8 @@ function fz_ai_model() {
 }
 
 function fz_ai_enabled() {
-	return fz_llm_enabled() && '0' !== (string) get_option( 'fz_ai_review', '1' );
+	//return fz_llm_enabled() && '0' !== (string) get_option( 'fz_ai_review', '1' );
+	return fz_llm_enabled();
 }
 
 // ---------------------------------------------------------------- исходные тексты
