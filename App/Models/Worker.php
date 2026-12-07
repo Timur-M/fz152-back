@@ -11,7 +11,7 @@ use App\Models\Site;
 use App\Models\SiteCheck\SiteCheck;
 
 
-require_once __DIR__ . '../../Ai/fz152-core/standalone.php';
+//require_once __DIR__ . '../../Ai/fz152-core/standalone.php';
 
 class Worker extends Base
 {
