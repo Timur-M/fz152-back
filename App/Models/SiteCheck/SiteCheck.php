@@ -93,7 +93,7 @@ class SiteCheck
     public const GIGACHAT_AUTH_KEY = "MDFhMWU5ZDEtOWZiYS03OWMzLThhNzEtY2Y2YTZkNjBkOTFjOmI3NDcyMjYyLWM3OGUtNGJkZC1iOGU5LWIwYzkzNDIxNmYzOQ==";
 
     /** Тип доступа: GIGACHAT_API_CORP, GIGACHAT_API_B2B или GIGACHAT_API_PERS. */
-    public const GIGACHAT_SCOPE = 'GIGACHAT_API_CORP';
+    public const GIGACHAT_SCOPE = 'GIGACHAT_API_PERS';
 
     /** Модель: GigaChat-2-Max, GigaChat-2-Pro или GigaChat-2. */
     public const GIGACHAT_MODEL = 'GigaChat-2-Max';
