@@ -8,6 +8,8 @@ use App\Models\Result;
 use App\Models\Balance;
 use App\Models\Site;
 
+use App\Models\SiteCheck\SiteCheck;
+
 
 require_once __DIR__ . '../../Ai/fz152-core/standalone.php';
 
@@ -32,27 +34,27 @@ class Worker extends Base
         }
 
         $prices = Balance::get_prices();
-        $giga_key = "MDFhMWU5ZDEtOWZiYS03OWMzLThhNzEtY2Y2YTZkNjBkOTFjOmI3NDcyMjYyLWM3OGUtNGJkZC1iOGU5LWIwYzkzNDIxNmYzOQ==";
-        $options = array( 'fz_ai_provider' => 'gigachat', 'fz_giga_key' => $giga_key );
-        file_put_contents(__DIR__.'../../../public/main.log',json_encode($options)."\r\n",FILE_APPEND);
-        $storage_dir = __DIR__ . '../../../public/storage';
-        fz152_init( array(
-			'options'     => $options,
-			'storage_dir' => $storage_dir ? $storage_dir : __DIR__ . '/var',
-			'logger'      => function ( $msg ) { file_put_contents(__DIR__.'../../../public/main.log',$msg."\r\n",FILE_APPEND);},
-		) );
+        //$giga_key = "MDFhMWU5ZDEtOWZiYS03OWMzLThhNzEtY2Y2YTZkNjBkOTFjOmI3NDcyMjYyLWM3OGUtNGJkZC1iOGU5LWIwYzkzNDIxNmYzOQ==";
+        // $options = array( 'fz_ai_provider' => 'gigachat', 'fz_giga_key' => $giga_key );
+        // file_put_contents(__DIR__.'../../../public/main.log',json_encode($options)."\r\n",FILE_APPEND);
+        // $storage_dir = __DIR__ . '../../../public/storage';
+        // fz152_init( array(
+		// 	'options'     => $options,
+		// 	'storage_dir' => $storage_dir ? $storage_dir : __DIR__ . '/var',
+		// 	'logger'      => function ( $msg ) { file_put_contents(__DIR__.'../../../public/main.log',$msg."\r\n",FILE_APPEND);},
+		// ) );
 
         foreach($jobs as $j){
             $s = $site[$j['site_id']];
             if($j['check_type'] == '152'){
                 //$result = Full_check::fz_run_pd_full($s['url'],$s['inn']);
                 $operator = array( 'name' => 'ООО «Ромашка»', 'inn' => $s['inn'] );
-                $result = fz152_check( $s['url'], 'pd152', $operator );
+                $result = SiteCheck::aiCheck( $s['url'] );
                 $amount = $prices['152'];
             }
             if($j['check_type'] == 'sec'){
                 $result = Full_check::fz_run_security_full($s['url']);
-                $result = fz152_check( $s['url'], 'security', [] );
+                $result = SiteCheck::securityCheck( $s['url'] );
                 $amount = $prices['sec'];
             }
             if(!empty($result)){
