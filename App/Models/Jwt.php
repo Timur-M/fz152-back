@@ -156,10 +156,13 @@ class Jwt extends Base
                 //echo "Идентификатор проверки: $json->check_id";
                 //echo "Номер, на который пользователю надо позвонить: $json->call_phone"; 
                 
-                self::reg_user([
+                $data = [
                     'phone' => $phone,
                     'reg_code' => $json->check_id,
-                ]);
+                ];
+
+                $res = self::upd_phone_user($data);
+                if(!$res) self::reg_user($data);
 
                 return ['phone' => $json->call_phone, 'check_id' => $json->check_id] ;
                 // echo "Номер, на который пользователю надо позвонить (в красивом виде): $json->call_phone_pretty"; 
@@ -173,6 +176,17 @@ class Jwt extends Base
         } else { // Запрос не выполнился Не удалось установить связь с сервером
 
         }
+    }
+
+    public static function upd_phone_user($post) {
+        self::connect();
+        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = :reg_code WHERE phone = :phone RETURNING id");
+        $stmt->execute([
+            'reg_code' => $post['reg_code'],
+            'phone' => $post['phone'],
+        ]);
+        $result = $stmt->fetch();
+        return $result ? $result['id'] : false;
     }
 
     public static function check_phone_user(array $post) {
