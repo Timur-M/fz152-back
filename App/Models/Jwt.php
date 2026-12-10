@@ -88,13 +88,14 @@ class Jwt extends Base
 
     public static function reg_user(array $post) {
         self::connect();
-        $stmt = static::$pdo->prepare("INSERT INTO users (email,password,reg_code,date_add,phone) 
-            VALUES (:email,:password,:reg_code,NOW() AT TIME ZONE 'UTC',:phone)");
+        $stmt = static::$pdo->prepare("INSERT INTO users (email,password,reg_code,date_add,phone,is_phone_check) 
+            VALUES (:email,:password,:reg_code,NOW() AT TIME ZONE 'UTC',:phone,:is_phone_check)");
         $stmt->execute([
             'email' => !empty($post['email']) ? $post['email'] : NULL,
             'password' => !empty($post['password']) ? password_hash($post['password'], PASSWORD_DEFAULT) : NULL,
             'reg_code' => !empty($post['reg_code']) ? $post['reg_code'] : NULL,
             'phone' => !empty($post['phone']) ? $post['phone'] : NULL,
+            'is_phone_check' => !empty($post['is_phone_check']) ? $post['is_phone_check'] : 0,
         ]);
         return true;
     }
@@ -121,7 +122,7 @@ class Jwt extends Base
 
     public static function phone_fin_user(array $post) {
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE users SET status = 1 WHERE reg_code = :reg_code RETURNING id");
+        $stmt = static::$pdo->prepare("UPDATE users SET is_phone_check = 2 WHERE reg_code = :reg_code RETURNING id");
         $stmt->execute([
             'reg_code' => $post['reg_code'],
         ]);
@@ -159,6 +160,7 @@ class Jwt extends Base
                 $data = [
                     'phone' => $phone,
                     'reg_code' => $json->check_id,
+                    'is_phone_check' => 1,
                 ];
 
                 $res = self::upd_phone_user($data);
@@ -180,7 +182,7 @@ class Jwt extends Base
 
     public static function upd_phone_user($post) {
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = :reg_code WHERE phone = :phone RETURNING id");
+        $stmt = static::$pdo->prepare("UPDATE users SET is_phone_check = 1, reg_code = :reg_code WHERE phone = :phone RETURNING id");
         $stmt->execute([
             'reg_code' => $post['reg_code'],
             'phone' => $post['phone'],
@@ -191,7 +193,7 @@ class Jwt extends Base
 
     public static function check_phone_user(array $post) {
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = NULL WHERE status = 1 AND reg_code = :reg_code RETURNING id");
+        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = NULL WHERE is_phone_check = 2 AND reg_code = :reg_code RETURNING id");
         $stmt->execute([
             'reg_code' => $post['reg_code'],
         ]);
