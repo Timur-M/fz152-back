@@ -127,7 +127,7 @@ class Jwt extends Base
             'reg_code' => $post['reg_code'],
         ]);
         $result = $stmt->fetch();
-        return $result['id'];
+        return $result ? $result['id'] : false;
     }
 
     public static function clr_user(array $post) {
