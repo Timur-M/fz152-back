@@ -37,28 +37,39 @@ class Jwt extends Base
     public static function login(){
         $app_conf = self::conf();
         $post = self::post();
-        $user = model_jwt::get_user($post);
-        if($user){
-            if(password_verify($post['password'], $user['password'])){
-                $jwt = model_jwt::encrypt(['user_id' => $user['id'],'exp' => time()]);
-                $refresh = model_jwt::get(['user_id' => $user['id']]);
-                if(!$refresh){
-                    if($refresh != $post['refresh']){
-                        model_jwt::del(['user_id' => $user['id']]);
-                    }
-                    $refresh = model_jwt::set(['user_id' => $user['id']]);
-                }
-                echo json_encode([
-                    'status' => 'ok',
-                    'jwt' => $jwt,
-                    'refresh' => $refresh,
-                    ]);
-            } else {
-                echo json_encode(['status' => 'wrong']);
+        if(!empty($post['phone'])){
+            $result = model_jwt::get_call_number($post);
+            if($result){
+                echo json_encode(['status' => 'ok','phone' => $result['phone'], 'check_id' =>$result['check_id']]);
             }
         } else {
-            echo json_encode(['status' => 'not_found']);
+            $user = model_jwt::get_user($post);
+            if($user){
+                if(password_verify($post['password'], $user['password'])){
+                    self::activate_user(['user_id' => $user['id'],'refresh' => $post['refresh']]);
+                } else {
+                    echo json_encode(['status' => 'wrong']);
+                }
+            } else {
+                echo json_encode(['status' => 'not_found']);
+            }
         }
+    }
+
+    public static function activate_user($data){
+        $jwt = model_jwt::encrypt(['user_id' => $data['user_id'],'exp' => time()]);
+        $refresh = model_jwt::get(['user_id' => $data['user_id']]);
+        if(!$refresh){
+            if($refresh != $data['refresh']){
+                model_jwt::del(['user_id' => $data['user_id']]);
+            }
+            $refresh = model_jwt::set(['user_id' => $data['user_id']]);
+        }
+        echo json_encode([
+            'status' => 'ok',
+            'jwt' => $jwt,
+            'refresh' => $refresh,
+            ]);
     }
 
     public static function register(){
@@ -108,6 +119,45 @@ class Jwt extends Base
             $result = ['status' => 'error'];
         }
         echo json_encode($result);
+    }
+
+    public static function phone_webhook(){
+        $app_conf = self::conf();
+        $post = self::post();
+        $api_id = "A80A01CC-A0F6-F965-3E17-64C21C1D9EF4";
+        $hash = "";
+        foreach ($post["data"] as $entry) {
+            $hash .= $entry;
+        }
+        if ($post["hash"] == hash("sha256",$api_id.$hash)) {
+            // переданные данные верны
+        
+            foreach ($_POST["data"] as $entry) {
+                $lines = explode("\n",$entry);
+                if ($lines[0] == 'callcheck_status') {
+                    $check_status = $lines[2];
+                    if ($check_status == "401") {
+                        $check_id = $lines[1];
+                        // Авторизация пройдена успешно. Мы получили звонок с номера, который вы нам передавали.
+                        // Идентификатор авторизации $check_id (вы должны были сохранить его в вашей базе)
+                        model_jwt::phone_fin_user(['reg_code' => $check_id]);
+                        
+                    } 
+                }
+            }
+        }
+        
+        echo "100";
+    }
+
+    public static function get_checkphone_status(){
+        $post = self::post();
+        $user_id = model_jwt::check_phone_user(['reg_code' => $post['check_id']]);
+        if($user_id){
+            self::activate_user(['user_id' => $user_id,'refresh' => $post['refresh']]);
+        } else {
+            echo json_encode(['status' => 'no']);
+        }
     }
     
 }

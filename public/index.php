@@ -19,6 +19,8 @@ $router->post('/tbank_webhook', '\App\Controllers\Api@tbank_webhook');
 $router->post('/get_result', '\App\Controllers\Api@get_result');
 $router->post('/api/{version}/{method}', '\App\Controllers\Api@main');
 $router->post('/admin_api/{version}/{method}', '\App\Controllers\Admin_api@main');
+$router->post('/phone_webhook', '\App\Controllers\Jwt@phone_webhook');
+$router->post('/get_checkphone_status', '\App\Controllers\Jwt@get_checkphone_status');
 
 
 $router->run();
