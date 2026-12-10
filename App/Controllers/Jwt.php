@@ -124,6 +124,7 @@ class Jwt extends Base
     public static function phone_webhook(){
         $app_conf = self::conf();
         $post = self::post();
+        self::log($post,'main');
         $api_id = "A80A01CC-A0F6-F965-3E17-64C21C1D9EF4";
         $hash = "";
         foreach ($post["data"] as $entry) {
@@ -132,7 +133,7 @@ class Jwt extends Base
         if ($post["hash"] == hash("sha256",$api_id.$hash)) {
             // переданные данные верны
         
-            foreach ($_POST["data"] as $entry) {
+            foreach ($post["data"] as $entry) {
                 $lines = explode("\n",$entry);
                 if ($lines[0] == 'callcheck_status') {
                     $check_status = $lines[2];
