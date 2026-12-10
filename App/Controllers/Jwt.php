@@ -125,25 +125,27 @@ class Jwt extends Base
         $app_conf = self::conf();
         $post = self::post();
         self::log($post,'main');
-        $api_id = "A80A01CC-A0F6-F965-3E17-64C21C1D9EF4";
-        $hash = "";
-        foreach ($post["data"] as $entry) {
-            $hash .= $entry;
-        }
-        if ($post["hash"] == hash("sha256",$api_id.$hash)) {
-            // переданные данные верны
-        
+        if(!empty($post['data']) and !empty($post['hash'])){
+            $api_id = "A80A01CC-A0F6-F965-3E17-64C21C1D9EF4";
+            $hash = "";
             foreach ($post["data"] as $entry) {
-                $lines = explode("\n",$entry);
-                if ($lines[0] == 'callcheck_status') {
-                    $check_status = $lines[2];
-                    if ($check_status == "401") {
-                        $check_id = $lines[1];
-                        // Авторизация пройдена успешно. Мы получили звонок с номера, который вы нам передавали.
-                        // Идентификатор авторизации $check_id (вы должны были сохранить его в вашей базе)
-                        model_jwt::phone_fin_user(['reg_code' => $check_id]);
-                        
-                    } 
+                $hash .= $entry;
+            }
+            if ($post["hash"] == hash("sha256",$api_id.$hash)) {
+                // переданные данные верны
+            
+                foreach ($post["data"] as $entry) {
+                    $lines = explode("\n",$entry);
+                    if ($lines[0] == 'callcheck_status') {
+                        $check_status = $lines[2];
+                        if ($check_status == "401") {
+                            $check_id = $lines[1];
+                            // Авторизация пройдена успешно. Мы получили звонок с номера, который вы нам передавали.
+                            // Идентификатор авторизации $check_id (вы должны были сохранить его в вашей базе)
+                            model_jwt::phone_fin_user(['reg_code' => $check_id]);
+                            
+                        } 
+                    }
                 }
             }
         }
