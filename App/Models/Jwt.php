@@ -193,7 +193,7 @@ class Jwt extends Base
 
     public static function check_phone_user(array $post) {
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = NULL WHERE is_phone_check = 2 AND reg_code = :reg_code RETURNING id");
+        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = NULL, is_phone_check = 0 WHERE is_phone_check = 2 AND reg_code = :reg_code RETURNING id");
         $stmt->execute([
             'reg_code' => $post['reg_code'],
         ]);
