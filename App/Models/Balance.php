@@ -30,8 +30,8 @@ class Balance extends Base
         $initRequest
             //->setDescription('Описание транзакции')
             ->setNotificationURL('https://test152.ru/tbank_webhook')
-            ->setSuccessURL('https://client.test152.ru/tbank_success')
-            ->setFailURL('https://client.test152.ru/tbank_fail')
+            //->setSuccessURL('https://client.test152.ru/tbank_success')
+            //->setFailURL('https://client.test152.ru/tbank_fail')
             ->setPayType($initRequest::PAY_TYPE_ONE_STAGE);
         try {
             $response = $client->sendInitRequest($initRequest);
@@ -173,9 +173,10 @@ class Balance extends Base
         if(!empty($post['PaymentId'])){
             if(!empty($post['Success']) and $post['Success'] == true){
                 $stmt = static::$pdo->prepare("UPDATE payment_orders SET status=1 WHERE payment_id=:payment_id
-                RETURNING qtys,is_once,site_id");
+                RETURNING qtys,is_once,site_id,user_id");
                 $stmt->execute(['payment_id' => $post['PaymentId']]);
                 $result = $stmt->fetch();
+                self::calc_balance($result['user_id']);
                 if($result['is_once']){
                     $qtys = json_decode($result['qtys']);
                     $check_type = str_replace('pack_','',(count($qtys)>1 ? $qtys[0]: $qtys));
