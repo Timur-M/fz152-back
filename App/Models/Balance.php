@@ -13,7 +13,7 @@ class Balance extends Base
         self::connect();
 
         if(!empty($post['pack_152']) or !empty($post['pack_sec'])){
-            $post['amount'] = self::calc_discountless($post);
+            $post['amount'] = self::calc_discount($post);
             if(!empty($post['pack_152'])){
                 $qtys['pack_152'] = $post['pack_152'];
             }
