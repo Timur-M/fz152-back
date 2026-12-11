@@ -60,7 +60,7 @@ class Worker extends Base
             if(!empty($result)){
                 Result::update_result([
                     'id' => $j['result_id'],
-                    'result' => $result,
+                    'result' => json_decode($result,true),
                     'status' => 1,
                 ]);
                 // ok. delete job
