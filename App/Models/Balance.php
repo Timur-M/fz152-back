@@ -132,12 +132,14 @@ class Balance extends Base
         $start = $page*$per_page-$per_page;
         $limit = ' LIMIT '.$per_page.' OFFSET '.$start;
 
+        $order = ' ORDER BY id DESC ';
+
         $stmt = static::$pdo->prepare("SELECT *, 
         to_char((date_create + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_create,
         CASE WHEN date_update IS NOT NULL THEN
         to_char((date_update + interval '3 hours'),'DD-MM-YYYY HH24:MI') 
         ELSE NULL END as date_update
-        FROM payment_orders WHERE user_id = :user_id ".$limit);
+        FROM payment_orders WHERE user_id = :user_id ".$order.$limit);
         $stmt->execute(['user_id' => $post['user_id']]);
         $result = $stmt->fetchAll();
         return ['orders' => $result, 'total_pages' => $pages];
