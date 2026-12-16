@@ -164,8 +164,8 @@ class Api extends Base
     public static function get_orders($main_data){
         $post = self::post();
         $post['user_id'] = $main_data['user_id'];
-        $orders = Balance::get_orders($post);
-        return ['status' => 'ok','orders' => $orders];
+        $result = Balance::get_orders($post);
+        return ['status' => 'ok','orders' => $result['orders'],'total_pages' => $result['total_pages']];
     }
 
     public static function calc_balance($main_data){

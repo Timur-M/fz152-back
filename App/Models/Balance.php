@@ -115,15 +115,32 @@ class Balance extends Base
 
     public static function get_orders($post){
         self::connect();
+
+        $stmt = static::$pdo->prepare("SELECT COUNT(*) as total FROM payment_orders WHERE user_id=:user_id");
+        $stmt->execute(['user_id' => $post['user_id']]);
+        $count = $stmt->fetch();
+
+        $total = $count['total'];
+
+        $per_page = 10;
+
+        $pages = ceil($total/$per_page);
+        $page = 1;
+        if(!empty($post['page'])){
+            $page = $post['page'];
+        }
+        $start = $page*$per_page-$per_page;
+        $limit = ' LIMIT '.$per_page.' OFFSET '.$start;
+
         $stmt = static::$pdo->prepare("SELECT *, 
         to_char((date_create + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_create,
         CASE WHEN date_update IS NOT NULL THEN
         to_char((date_update + interval '3 hours'),'DD-MM-YYYY HH24:MI') 
         ELSE NULL END as date_update
-        FROM payment_orders WHERE user_id = :user_id");
+        FROM payment_orders WHERE user_id = :user_id ".$limit);
         $stmt->execute(['user_id' => $post['user_id']]);
         $result = $stmt->fetchAll();
-        return $result;
+        return ['orders' => $result, 'total_pages' => $pages];
     }
 
     public static function calc_balance($user_id){
@@ -172,7 +189,9 @@ class Balance extends Base
         self::connect();
         if(!empty($post['PaymentId'])){
             if(!empty($post['Success']) and $post['Success'] == true){
-                $stmt = static::$pdo->prepare("UPDATE payment_orders SET status=1 WHERE payment_id=:payment_id
+                $stmt = static::$pdo->prepare("UPDATE payment_orders SET status=1, 
+                date_update = NOW() AT TIME ZONE 'UTC' 
+                WHERE payment_id=:payment_id
                 RETURNING qtys,is_once,site_id,user_id");
                 $stmt->execute(['payment_id' => $post['PaymentId']]);
                 $result = $stmt->fetch();
