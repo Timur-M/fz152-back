@@ -57,5 +57,11 @@ class admin_api extends Base
         $all = Admin_results::get_results($post);
         return ['status' => 'ok', 'results' => $all];
     }
+
+    public static function get_site($main_data){
+        $post = self::post();
+        $all = Admin_site::get_site($post);
+        return ['status' => 'ok', 'site' => $all];
+    }
    
 }

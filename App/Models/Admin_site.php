@@ -57,5 +57,17 @@ class Admin_site extends Base
         return ['result' => $result, 'total_pages' => $pages];
     }
 
+    public static function get_site(array $post){
+        self::connect();
+        $stmt = static::$pdo->prepare("SELECT *,
+            to_char((date_add + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_add 
+            FROM sites WHERE id = :id");
+        $stmt->execute([
+            'id' => $post['id'],
+        ]);
+        $result = $stmt->fetch();
+        return $result;
+    }
+
     
 }
