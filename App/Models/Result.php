@@ -76,11 +76,13 @@ class Result extends Base
         foreach($arr['ai']['checks'] as $c){
             $txt .= $c['comment']."\r\n";
         }
-
+        $txt .= "\r\n";
+        $txt .= 'Необходимые действия:'."\r\n";
         foreach($arr['ai']['plan'] as $p){
             $txt .= $p['who'].$p['text']."\r\n";
         }
-
+        $txt .= "\r\n";
+        $txt .= 'Итого:'."\r\n";
         $txt .= $arr['ai']['summary']."\r\n";
 
         $url = 'result-'.$post['id'].'.txt';
