@@ -6,6 +6,7 @@ use App\Models\Admin_site;
 use App\Models\Admin_user;
 use App\Models\Admin_order;
 use App\Models\Admin_price;
+use App\Models\Admin_results;
 
 
 
@@ -49,6 +50,12 @@ class admin_api extends Base
         $post = self::post();
         $all = Admin_price::update_all($post);
         return ['status' => 'ok'];
+    }
+
+    public static function get_results($main_data){
+        $post = self::post();
+        $all = Admin_results::get_results($post);
+        return ['status' => 'ok', 'results' => $all];
     }
    
 }
