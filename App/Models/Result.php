@@ -72,18 +72,17 @@ class Result extends Base
         $result = $stmt->fetch();
         $arr = json_decode($result['recom_content'], true);
         $txt = '';
-        foreach($arr['checks'] as $c){
-            $txt .= $c['title']. "\r\n";
-            foreach($c['items'] as $i){
-                $txt .= '  ';
-                $txt .= $i['ok'] ? 'v' : 'x';
-                $txt .= ' - ';
-                $txt .= $i['text']."\r\n";
-            }
-            if (!empty($c['advice'])) $txt .= '  '.$c['advice']."\r\n";
-            if (!empty($c['summary'])) $txt .= '  '.$c['summary']."\r\n";
-            $txt .= "\r\n";
+
+        foreach($arr['ai']['checks'] as $c){
+            $txt .= $c['comment']."\r\n";
         }
+
+        foreach($arr['ai']['plan'] as $p){
+            $txt .= $p['who'].$p['text']."\r\n";
+        }
+
+        $txt .= $arr['ai']['summary']."\r\n";
+
         $url = 'result-'.$post['id'].'.txt';
         $filename = $_SERVER['DOCUMENT_ROOT'].'/txt-files/'.$url;
         file_put_contents($filename, $txt);
