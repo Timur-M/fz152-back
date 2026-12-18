@@ -28,9 +28,7 @@ class Admin_log extends Base
         $stmt = static::$pdo->prepare("SELECT *,
         to_char((date_time + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_time
          FROM log WHERE 1=1 ".$condition.$order.$limit);
-        $stmt->execute([
-            'id' => $post['id'],
-        ]);
+        $stmt->execute([]);
         $result = $stmt->fetchAll();
         return ['log'=>$result,'total_pages'=>$pages];
     }
