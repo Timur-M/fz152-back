@@ -53,7 +53,7 @@ class Balance extends Base
             ]);
             $result = $stmt->fetch();
             
-            return $payment_url;
+            return ['url'=>$payment_url,'id'=>$result['id']];
         
         
         } catch (TinkoffAPIException $e) {

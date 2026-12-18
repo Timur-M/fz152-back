@@ -91,8 +91,15 @@ class Api extends Base
     public static function add_order($main_data){
         $post = self::post();
         $post['user_id'] = $main_data['user_id'];
-        $payment_url = Balance::add_order($post);
-        return ['status' => 'ok','PaymentURL' => $payment_url];
+        $payment = Balance::add_order($post);
+        Admin_log::insert_log([
+            'place'=>'orders',
+            'user_id'=>$main_data['user_id'],
+            'site_id'=>!empty($post['site_id']) ? $post['site_id'] : NULL,
+            'order_id'=>$payment['id'],
+            'content'=>'Создан заказ: '.json_encode($post,JSON_UNESCAPED_UNICODE),
+        ]);
+        return ['status' => 'ok','PaymentURL' => $payment['url']];
     }
 
     public static function get_prices($main_data){
