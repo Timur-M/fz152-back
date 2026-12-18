@@ -194,7 +194,7 @@ class Balance extends Base
                 $stmt = static::$pdo->prepare("UPDATE payment_orders SET status=1, 
                 date_update = NOW() AT TIME ZONE 'UTC' 
                 WHERE payment_id=:payment_id
-                RETURNING qtys,is_once,site_id,user_id");
+                RETURNING id,qtys,is_once,site_id,user_id");
                 $stmt->execute(['payment_id' => $post['PaymentId']]);
                 $result = $stmt->fetch();
                 self::calc_balance($result['user_id']);
@@ -206,6 +206,7 @@ class Balance extends Base
                         'check_type' => $check_type,
                     ]);
                 }
+                return $result;
             }
         }
     }

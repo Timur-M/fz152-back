@@ -203,7 +203,15 @@ class Api extends Base
 
     public static function tbank_webhook(){
         $post = self::post();
-        Balance::tbank_webhook($post);
+        $result = Balance::tbank_webhook($post);
+        Admin_log::insert_log([
+            'type'=>'webhook',
+            'place'=>'orders',
+            'user_id'=>$result['user_id'],
+            'site_id'=>$result['site_id'],
+            'order_id'=>$result['id'],
+            'content'=>'Ответ банка: '.json_encode($post,JSON_UNESCAPED_UNICODE),
+        ]);
         echo 'OK';
     }
 
