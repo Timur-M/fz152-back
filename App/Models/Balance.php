@@ -26,7 +26,7 @@ class Balance extends Base
         $client = new TinkoffAcquiringAPIClient('1794229583583DEMO', 'hGYO8REMbB5Fu5mE',[
             'base_uri' => 'https://rest-api-test.tinkoff.ru/v2/'
         ]);
-        $initRequest = new InitRequest($post['amount']*100, 'order-'.date('ddmmYYYY').'-'.time());
+        $initRequest = new InitRequest($post['amount']*100, 'order-'.date('dmY').'-'.time());
         $initRequest
             //->setDescription('Описание транзакции')
             ->setNotificationURL('https://test152.ru/tbank_webhook')
