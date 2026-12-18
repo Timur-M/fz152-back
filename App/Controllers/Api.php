@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Balance;
 use App\Models\Queue;
 use App\Models\Result;
+use App\Models\Admin_log;
 
 
 class Api extends Base
@@ -27,6 +28,12 @@ class Api extends Base
         $site_id = Site::add_site([
             'url' => $post['url'],
             'user_id' => $main_data['user_id'],
+        ]);
+        Admin_log::insert_log([
+            'place'=>'sites',
+            'user_id'=>$main_data['user_id'],
+            'site_id'=>$site_id['id'],
+            'content'=>'Добавлен сайт '.$post['url'],
         ]);
         return ['status' => 'ok', 'site_id' => $site_id];
     }
