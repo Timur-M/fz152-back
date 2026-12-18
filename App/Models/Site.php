@@ -46,7 +46,8 @@ class Site extends Base
         $stmt->execute([
             'id' => $post['id'],
         ]);
-        return true;
+        $result = $stmt->fetch();
+        return $result;
     }
 
     public static function update_site(array $post){
