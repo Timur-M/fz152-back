@@ -42,7 +42,7 @@ class Site extends Base
 
     public static function delete_site(array $post){
         self::connect();
-        $stmt = static::$pdo->prepare("DELETE FROM sites WHERE id = :id");
+        $stmt = static::$pdo->prepare("DELETE FROM sites WHERE id = :id RETURNING url");
         $stmt->execute([
             'id' => $post['id'],
         ]);

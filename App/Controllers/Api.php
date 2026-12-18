@@ -55,6 +55,12 @@ class Api extends Base
     public static function delete_site($main_data){
         $post = self::post();
         $site = Site::delete_site(['id' => $post['id']]);
+        Admin_log::insert_log([
+            'place'=>'sites',
+            'user_id'=>$main_data['user_id'],
+            'site_id'=>$post['id'],
+            'content'=>'Удален сайт '.$site['url'],
+        ]);
         return ['status' => 'ok'];
     }
 
