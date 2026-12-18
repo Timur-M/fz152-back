@@ -37,8 +37,8 @@ class Admin_log extends Base
 
     public static function insert_log($post){
         self::connect();
-        $stmt = static::$pdo->prepare("INSERT INTO log (date_time,type,place,content) 
-        VALUES (NOW() AT TIME ZONE 'UTC',:type,:place,:content)");
+        $stmt = static::$pdo->prepare("INSERT INTO log (date_time,type,place,content,user_id,site_id,order_id) 
+        VALUES (NOW() AT TIME ZONE 'UTC',:type,:place,:content,:user_id,:site_id,:order_id)");
         $stmt->execute([
             'type' => !empty($post['type']) ? $post['type'] : 'normal',
             'place' => !empty($post['place']) ? $post['place'] : 'all',
