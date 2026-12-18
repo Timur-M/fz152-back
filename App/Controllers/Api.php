@@ -67,6 +67,12 @@ class Api extends Base
     public static function update_site($main_data){
         $post = self::post();
         $site = Site::update_site($post['site']);
+        Admin_log::insert_log([
+            'place'=>'sites',
+            'user_id'=>$main_data['user_id'],
+            'site_id'=>$post['site']['id'],
+            'content'=>'Обновлен сайт '.$post['site']['url'].': '.json_encode($post['site'],JSON_UNESCAPED_UNICODE),
+        ]);
         return ['status' => 'ok'];
     }
 

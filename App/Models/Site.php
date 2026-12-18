@@ -82,9 +82,10 @@ class Site extends Base
         
         if(!empty($upd)){
             $upd = implode(',',$upd);
-            $stmt = static::$pdo->prepare("UPDATE sites SET ".$upd." WHERE id = :id");
+            $stmt = static::$pdo->prepare("UPDATE sites SET ".$upd." WHERE id = :id RETURNING *");
             $stmt->execute($bind);
         }
-        return true;
+        $result = $stmt->fetch();
+        return $result;
     }
 }
