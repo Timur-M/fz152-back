@@ -38,6 +38,7 @@ class admin_api extends Base
     public static function del_user($main_data){
         $post = self::post();
         $users = Admin_user::del_user($post);
+        $post['all'] = true;
         Admin_site::mark_removed($post);
         return ['status' => 'ok'];
     }
@@ -76,6 +77,12 @@ class admin_api extends Base
         $post = self::post();
         $all = Admin_site::get_site($post);
         return ['status' => 'ok', 'site' => $all];
+    }
+
+    public static function del_site($main_data){
+        $post = self::post();
+        $all = Admin_site::mark_removed($post);
+        return ['status' => 'ok'];
     }
 
     public static function get_log($main_data){

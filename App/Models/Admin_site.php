@@ -71,10 +71,18 @@ class Admin_site extends Base
 
     public static function mark_removed(array $post){
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE sites SET is_removed=1 WHERE user_id = :user_id");
-        $stmt->execute([
-            'user_idid' => $post['id'],
-        ]);
+        $cond = '';
+        $bind = [];
+        if(!empty($post['all'])){
+            $cond .= ' AND user_id = :user_id ';
+            $bind['user_id'] = $post['id'];
+        }
+        if(!empty($post['id'])){
+            $cond .= ' AND id = :id ';
+            $bind['id'] = $post['id'];
+        }
+        $stmt = static::$pdo->prepare("UPDATE sites SET is_removed=1 WHERE 1=1");
+        $stmt->execute($bind);
         return true;
     }
     
