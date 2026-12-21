@@ -10,10 +10,10 @@ class Admin_order extends Base
         $order = [];
 
         if(!empty($post['from'])){
-            $conditions .= " AND o.date_create >= '".$post['from']."' AT TIME ZONE 'UTC' ";
+            $conditions .= " AND o.date_create >= '".$post['from']." 00:00:00' AT TIME ZONE 'UTC' ";
         }
         if(!empty($post['to'])){
-            $conditions .= " AND o.date_create <= '".$post['to']."' AT TIME ZONE 'UTC' ";
+            $conditions .= " AND o.date_create <= '".$post['to']." 23:59:59' AT TIME ZONE 'UTC' ";
         }
         if(!empty($post['sum_from'])){
             $conditions .= " AND o.amount >= ".(int)$post['sum_from']." ";
