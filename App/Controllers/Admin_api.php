@@ -35,6 +35,12 @@ class admin_api extends Base
         return ['status' => 'ok', 'result' => $users];
     }
 
+    public static function del_user($main_data){
+        $post = self::post();
+        $users = Admin_user::del_user($post);
+        return ['status' => 'ok'];
+    }
+
     public static function get_orders($main_data){
         $post = self::post();
         $orders = Admin_order::get_orders($post);

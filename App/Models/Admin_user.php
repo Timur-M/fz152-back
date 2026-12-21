@@ -41,4 +41,10 @@ class Admin_user extends Base
         return ['result' => $result, 'total_pages' => $pages];
     }    
 
+    public static function del_user(array $post = []){
+        self::connect();
+        $stmt = static::$pdo->prepare("UPDATE USERS SET is_removed = 1 WHERE id=:id");
+        $stmt->execute(['id'=>$post['id']]);
+        return true;
+    } 
 }
