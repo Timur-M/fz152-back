@@ -81,7 +81,7 @@ class Admin_site extends Base
             $cond .= ' AND id = :id ';
             $bind['id'] = $post['id'];
         }
-        $stmt = static::$pdo->prepare("UPDATE sites SET is_removed=1 WHERE 1=1");
+        $stmt = static::$pdo->prepare("UPDATE sites SET is_removed=1 WHERE 1=1 ".$cond);
         $stmt->execute($bind);
         return true;
     }
