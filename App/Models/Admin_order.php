@@ -58,6 +58,8 @@ class Admin_order extends Base
          ORDER BY ".$order." ".$limit);
         $stmt->execute([]);
          
+        self::log($stmt,'main');
+
         foreach($stmt->fetchAll() as $o){
             if($o['qtys']) $o['qtys'] = json_decode($o['qtys'],true);
             $result[] = $o; 
