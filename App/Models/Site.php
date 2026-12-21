@@ -20,7 +20,7 @@ class Site extends Base
         self::connect();
         $stmt = static::$pdo->prepare("SELECT *,
             to_char((date_add + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_add
-            FROM sites WHERE user_id = :user_id ORDER BY id");
+            FROM sites WHERE user_id = :user_id AND is_removed=0 ORDER BY id");
         $stmt->execute([
             'user_id' => $post['user_id'],
         ]);
@@ -32,7 +32,7 @@ class Site extends Base
         self::connect();
         $stmt = static::$pdo->prepare("SELECT *,
             to_char((date_add + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_add 
-            FROM sites WHERE id = :id");
+            FROM sites WHERE id = :id AND is_removed=0");
         $stmt->execute([
             'id' => $post['id'],
         ]);

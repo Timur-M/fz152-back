@@ -38,6 +38,7 @@ class admin_api extends Base
     public static function del_user($main_data){
         $post = self::post();
         $users = Admin_user::del_user($post);
+        Admin_site::mark_removed($post);
         return ['status' => 'ok'];
     }
 

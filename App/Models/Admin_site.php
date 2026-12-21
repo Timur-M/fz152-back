@@ -69,5 +69,13 @@ class Admin_site extends Base
         return $result;
     }
 
+    public static function mark_removed(array $post){
+        self::connect();
+        $stmt = static::$pdo->prepare("UPDATE sites SET is_removed=1 WHERE user_id = :user_id");
+        $stmt->execute([
+            'user_idid' => $post['id'],
+        ]);
+        return true;
+    }
     
 }
