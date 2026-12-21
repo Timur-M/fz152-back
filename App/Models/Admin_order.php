@@ -54,11 +54,11 @@ class Admin_order extends Base
         to_char((o.date_update + interval '3 hours'),'DD-MM-YYYY HH24:MI') as date_update
          FROM payment_orders o 
          LEFT JOIN users u on o.user_id = u.id
-         WHERE 1=1
+         WHERE 1=1 ".$conditions."
          ORDER BY ".$order." ".$limit);
         $stmt->execute([]);
          
-        self::log($stmt,'main');
+        //self::log($stmt,'main');
 
         foreach($stmt->fetchAll() as $o){
             if($o['qtys']) $o['qtys'] = json_decode($o['qtys'],true);
