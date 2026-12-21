@@ -53,10 +53,16 @@ class admin_api extends Base
         return ['status' => 'ok'];
     }
 
+    public static function del_discount($main_data){
+        $post = self::post();
+        $all = Admin_log::get_log($post);
+        return ['status' => 'ok', 'log' => $all];
+    }
+
     public static function get_results($main_data){
         $post = self::post();
-        $all = Admin_results::get_results($post);
-        return ['status' => 'ok', 'results' => $all];
+        $all = Admin_price::del_discount($post);
+        return ['status' => 'ok'];
     }
 
     public static function get_site($main_data){

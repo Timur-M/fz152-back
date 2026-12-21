@@ -46,4 +46,11 @@ class Admin_price extends Base
         return true;
     }  
 
+    public static function del_discount(array $post = []){
+        self::connect();
+        $stmt = static::$pdo->prepare("DELETE FROM discounts WHERE id=:id");
+        $stmt->execute(['id'=>$post['id']]);
+        return true;
+    }   
+
 }
