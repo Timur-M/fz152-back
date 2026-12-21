@@ -10,22 +10,22 @@ class Admin_order extends Base
         $order = [];
 
         if(!empty($post['from'])){
-            $conditions .= " AND date_create >= '".$post['from']."' AT TIME ZONE 'UTC' ";
+            $conditions .= " AND o.date_create >= '".$post['from']."' AT TIME ZONE 'UTC' ";
         }
         if(!empty($post['to'])){
-            $conditions .= " AND date_create <= '".$post['to']."' AT TIME ZONE 'UTC' ";
+            $conditions .= " AND o.date_create <= '".$post['to']."' AT TIME ZONE 'UTC' ";
         }
         if(!empty($post['sum_from'])){
-            $conditions .= " AND amount >= ".(int)$post['sum_from']." ";
+            $conditions .= " AND o.amount >= ".(int)$post['sum_from']." ";
         }
         if(!empty($post['sum_to'])){
-            $conditions .= " AND amount <= ".(int)$post['sum_to']." ";
+            $conditions .= " AND o.amount <= ".(int)$post['sum_to']." ";
         }
         if(!empty($post['date_order']) and $post['date_order'] != 'NONE'){
-            $order[] = ' date_create '.$post['date_order'];
+            $order[] = ' o.date_create '.$post['date_order'];
         }
         if(!empty($post['sum_order']) and $post['sum_order'] != 'NONE'){
-            $order[] = ' amount '.$post['sum_order'];
+            $order[] = ' o.amount '.$post['sum_order'];
         }
         if(!empty($order)){
             $order = implode(',',$order);
