@@ -39,8 +39,10 @@ class Jwt extends Base
         $post = self::post();
         if(!empty($post['phone'])){
             $result = model_jwt::get_call_number($post);
-            if($result){
+            if($result and $result['status'] == 'ok'){
                 echo json_encode(['status' => 'ok','phone' => $result['phone'], 'check_id' =>$result['check_id']]);
+            } else {
+                echo json_encode(['status' => 'error']);
             }
         } else {
             $user = model_jwt::get_user($post);
@@ -87,11 +89,17 @@ class Jwt extends Base
         $app_conf = self::conf();
         $post = self::post();
         $post['reg_code'] = uniqid();
-        model_jwt::rcv_user($post);
-        self::log($post['reg_code'],'main');
-        echo json_encode([
-            'status' => 'ok',
-        ]);
+        $user = model_jwt::rcv_user($post);
+        //self::log($post['reg_code'],'main');
+        if($user){
+            echo json_encode([
+                'status' => 'ok',
+            ]);
+        } else {
+            echo json_encode([
+                'status' => 'error',
+            ]);
+        }
     }
 
     public static function approve(){

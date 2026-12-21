@@ -58,7 +58,7 @@ class Jwt extends Base
 
     public static function get_user(array $post) {
         self::connect();
-        $cond = '';
+        $cond = ' AND is_removed = 0 ';
         $bind = [];
 
         if(isset($post['email'])){
@@ -102,13 +102,15 @@ class Jwt extends Base
 
     public static function rcv_user(array $post) {
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = :reg_code, rec_password = :rec_password WHERE email = :email");
+        $stmt = static::$pdo->prepare("UPDATE users SET reg_code = :reg_code, rec_password = :rec_password 
+        WHERE email = :email AND is_removed = 0 RETURNING id");
         $stmt->execute([
             'email' => $post['email'],
             'rec_password' => password_hash($post['password'], PASSWORD_DEFAULT),
             'reg_code' => $post['reg_code'],
         ]);
-        return true;
+        $result = $stmt->fetch();
+        return $result ? $result['id'] : false;
     }
 
     public static function rcv_fin_user(array $post) {
@@ -164,9 +166,15 @@ class Jwt extends Base
                 ];
 
                 $res = self::upd_phone_user($data);
-                if(!$res) self::reg_user($data);
+                if(!$res) {
+                    self::reg_user($data);
+                } else {
+                    if((int)$res['is_removed'] == 1){
+                        return ['status' => 'removed'];
+                    }
+                }
 
-                return ['phone' => $json->call_phone, 'check_id' => $json->check_id] ;
+                return ['status' => 'ok', 'phone' => $json->call_phone, 'check_id' => $json->check_id] ;
                 // echo "Номер, на который пользователю надо позвонить (в красивом виде): $json->call_phone_pretty"; 
                 // if (!empty($json->call_phone2)) { // Запасной номер: покажите его рядом с основным
                 //     echo "Если не получается дозвониться, запасной номер: $json->call_phone2_pretty";
@@ -174,21 +182,22 @@ class Jwt extends Base
 
             } else { // Запрос не выполнился (возможно ошибка авторизации, параметрах, итд...)
                 // Код ошибки: $json->status_code Текст ошибки: $json->status_text
+                return ['status' => 'error'];
             }
         } else { // Запрос не выполнился Не удалось установить связь с сервером
-
+            return ['status' => 'error'];
         }
     }
 
     public static function upd_phone_user($post) {
         self::connect();
-        $stmt = static::$pdo->prepare("UPDATE users SET is_phone_check = 1, reg_code = :reg_code WHERE phone = :phone RETURNING id");
+        $stmt = static::$pdo->prepare("UPDATE users SET is_phone_check = 1, reg_code = :reg_code WHERE phone = :phone RETURNING id,is_removed");
         $stmt->execute([
             'reg_code' => $post['reg_code'],
             'phone' => $post['phone'],
         ]);
         $result = $stmt->fetch();
-        return $result ? $result['id'] : false;
+        return $result ? $result : false;
     }
 
     public static function check_phone_user(array $post) {

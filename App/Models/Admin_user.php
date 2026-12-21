@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Jwt;
+
 class Admin_user extends Base
 {
     public static function get_users(array $post = []){
@@ -45,6 +47,8 @@ class Admin_user extends Base
         self::connect();
         $stmt = static::$pdo->prepare("UPDATE USERS SET is_removed = 1 WHERE id=:id");
         $stmt->execute(['id'=>$post['id']]);
+        //logout
+        Jwt::del(['user_id' => $post['id']]);
         return true;
     } 
 }
