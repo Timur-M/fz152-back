@@ -18,7 +18,7 @@ class Admin_order extends Base
         if(!empty($post['sum_from'])){
             $conditions .= " AND o.amount >= ".(int)$post['sum_from']." ";
         }
-        if(!empty($post['sum_to'])){
+        if(!empty($post['sum_to']) and (int)$post['sum_to'] > 0){
             $conditions .= " AND o.amount <= ".(int)$post['sum_to']." ";
         }
         if(!empty($post['date_order']) and $post['date_order'] != 'NONE'){
