@@ -7,7 +7,7 @@ class Admin_user extends Base
     public static function get_users(array $post = []){
         self::connect();
 
-        $conditions = '';
+        $conditions = ' AND is_removed = 0 ';
         if(!empty($post['search'])){
             $conditions .= " AND email like '%".htmlspecialchars($post['search'])."%'  ";
         }
