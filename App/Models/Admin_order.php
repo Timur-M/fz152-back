@@ -33,7 +33,7 @@ class Admin_order extends Base
             $order = 'id';
         }
 
-        $stmt = static::$pdo->prepare("SELECT COUNT(*) as total FROM payment_orders WHERE 1=1 ".$conditions);
+        $stmt = static::$pdo->prepare("SELECT COUNT(*) as total FROM payment_orders o WHERE 1=1 ".$conditions);
         $stmt->execute([]);
         $count = $stmt->fetch();
 
