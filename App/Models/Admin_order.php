@@ -88,6 +88,8 @@ class Admin_order extends Base
         } catch (TinkoffAPIException $e) {
             // обработка ошибки
         }
+        $stmt = static::$pdo->prepare("UPDATE payment_orders SET status = -1 WHERE id=:id");
+        $stmt->execute(['id'=> $post['id']]);
         return (array)$request;
     }
 
