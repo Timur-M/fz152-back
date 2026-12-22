@@ -49,6 +49,12 @@ class admin_api extends Base
         return ['status' => 'ok', 'result' => $orders];
     }
 
+    public static function refund_order($main_data){
+        $post = self::post();
+        $orders = Admin_order::refund($post);
+        return ['status' => 'ok'];
+    }
+
     public static function get_prices_and_discounts($main_data){
         $post = self::post();
         $all = Admin_price::get_all();

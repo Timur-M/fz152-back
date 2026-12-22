@@ -2,6 +2,11 @@
 
 namespace App\Models;
 
+use JustCommunication\TinkoffAcquiringAPIClient\TinkoffAcquiringAPIClient;
+use JustCommunication\TinkoffAcquiringAPIClient\API\InitRequest;
+use JustCommunication\TinkoffAcquiringAPIClient\Exception\TinkoffAPIException;
+use JustCommunication\TinkoffAcquiringAPIClient\API\CancelRequest;
+
 class Admin_order extends Base
 {
     public static function get_orders(array $post = []){
@@ -67,5 +72,23 @@ class Admin_order extends Base
 
         return ['result' => $result, 'total_pages' => $pages];
     }    
+
+    public static function refund($post){
+        self::connect();
+        $client = new TinkoffAcquiringAPIClient('1794229583583DEMO', 'hGYO8REMbB5Fu5mE',[
+            'base_uri' => 'https://rest-api-test.tinkoff.ru/v2/'
+        ]);
+        $stmt = static::$pdo->prepare("SELECT payment_id FROM payment_orders WHERE id=:id");
+        $stmt->execute(['id'=> $post['id']]);
+        $result = $stmt->fetch();
+        $payment_id = $result['payment_id']; //Идентификатор платежа в системе банка
+        $request = new CancelRequest($payment_id);
+        try {
+            $response = $client->sendCancelRequest($request);
+        } catch (TinkoffAPIException $e) {
+            // обработка ошибки
+        }
+        return (array)$request;
+    }
 
 }
