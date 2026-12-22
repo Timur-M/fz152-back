@@ -14,7 +14,7 @@ class Public_api extends Base
         $url_json = Validator::extractValidDomain($post['url']);
         if ($url_json) {
             $result = SiteCheck::expressCheck($url_json['utf8']);
-            echo json_encode($result);
+            echo json_encode($result,JSON_UNESCAPED_UNICODE);
         } else {
             echo json_encode(['status' => 'error']);
         }
