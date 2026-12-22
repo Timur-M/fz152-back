@@ -11,7 +11,8 @@ class Public_api extends Base
     
     public static function express(){
         $post = self::post();
-        $result = SiteCheck::expressCheck($post['url']);
+        $url_json = Validator::extractValidDomain($post['url']);
+        $result = SiteCheck::expressCheck($url_json['utf8']);
         echo json_encode($result);
     }
 

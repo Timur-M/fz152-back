@@ -61,6 +61,10 @@ class Validator extends Base
             return null;
         }
 
+        if (filter_var($asciiHost, FILTER_VALIDATE_IP) !== false) {
+            return null;
+        }
+
         // Опционально убираем www.
         if ($stripWww && str_starts_with($asciiHost, 'www.')) {
             $asciiHost = substr($asciiHost, 4);
