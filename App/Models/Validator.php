@@ -6,7 +6,7 @@ namespace App\Models;
 
 class Validator extends Base
 {
-    public static function extractValidDomain(string $rawInput, bool $allowSubdomains = true, bool $stripWww = true): ?string
+    public static function extractValidDomain(string $rawInput, bool $allowSubdomains = true, bool $stripWww = true): ?array
     {
         // 1. Очистка от пробелов и управляющих символов (защита от инъекций в заголовки и XSS)
         $input = trim($rawInput);
@@ -66,6 +66,11 @@ class Validator extends Base
             $asciiHost = substr($asciiHost, 4);
         }
 
-        return $asciiHost;
+        $rootUtf8 = idn_to_utf8($asciiHost, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+        if ($rootUtf8 === false) {
+            $rootUtf8 = $asciiHost;
+        }
+
+        return ['ascii'=>$asciiHost,'utf8'=>$rootUtf8];
     }
 }
