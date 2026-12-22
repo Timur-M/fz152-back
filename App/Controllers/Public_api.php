@@ -18,7 +18,7 @@ class Public_api extends Base
     public static function validator(){
         $post = self::post();
         $result = Validator::extractValidDomain($post['url']);
-        echo json_encode($result);
+        echo json_encode($result,JSON_UNESCAPED_UNICODE);
     }
    
 }
