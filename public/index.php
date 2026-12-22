@@ -23,4 +23,8 @@ $router->post('/phone_webhook', '\App\Controllers\Jwt@phone_webhook');
 $router->post('/get_checkphone_status', '\App\Controllers\Jwt@get_checkphone_status');
 
 
+$router->post('/express', '\App\Controllers\Public_api@express');
+$router->post('/validator', '\App\Controllers\Public_api@validator');
+
+
 $router->run();

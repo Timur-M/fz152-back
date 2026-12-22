@@ -53,7 +53,7 @@ class Worker extends Base
                 $amount = $prices['152'];
             }
             if($j['check_type'] == 'sec'){
-                $result = Full_check::fz_run_security_full($s['url']);
+                //$result = Full_check::fz_run_security_full($s['url']);
                 $result = SiteCheck::securityCheck( $s['url'] );
                 $amount = $prices['sec'];
             }
