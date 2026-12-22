@@ -51,8 +51,8 @@ class admin_api extends Base
 
     public static function refund_order($main_data){
         $post = self::post();
-        $orders = Admin_order::refund($post);
-        return ['status' => 'ok'];
+        $refund = Admin_order::refund($post);
+        return ['status' => 'ok', 'refund' => $refund];
     }
 
     public static function get_prices_and_discounts($main_data){
