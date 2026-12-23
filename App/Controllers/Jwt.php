@@ -83,7 +83,7 @@ class Jwt extends Base
         Email::send([
             'email' => $post['email'],
             'subject' => 'Регистрация в сервисе 152-ФЗ',
-            'text' => 'Для продолжения регистрации пройдите по ссылке: <a href="https://client.test152.ru/approve/'.$post['reg_code'].'"></a>',
+            'text' => 'Для продолжения регистрации пройдите по ссылке: <a href="https://client.test152.ru/approve/'.$post['reg_code'].'">Перейти</a>',
         ]);
         self::log($post['reg_code'],'main');
         echo json_encode([
@@ -100,7 +100,7 @@ class Jwt extends Base
         Email::send([
             'email' => $post['email'],
             'subject' => 'Восстановление пароля в сервисе 152-ФЗ',
-            'text' => 'Для продолжения восстановления пройдите по ссылке: <a href="https://client.test152.ru/approve/'.$post['reg_code'].'"></a>',
+            'text' => 'Для продолжения восстановления пройдите по ссылке: <a href="https://client.test152.ru/approve/'.$post['reg_code'].'">Перейти</a>',
         ]);
         if($user){
             echo json_encode([
