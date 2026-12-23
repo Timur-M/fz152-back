@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Jwt as model_jwt;
+use App\Models\Email;
 
 class Jwt extends Base
 {
@@ -79,6 +80,11 @@ class Jwt extends Base
         $post = self::post();
         $post['reg_code'] = uniqid();
         model_jwt::reg_user($post);
+        Email::send([
+            'email' => $post['email'],
+            'subject' => 'Регистрация в сервисе 152-ФЗ',
+            'text' => 'Для продолжения регистрации пройдите по ссылке: <a href="https://client.test152.ru/approve/'.$post['reg_code'].'"></a>',
+        ]);
         self::log($post['reg_code'],'main');
         echo json_encode([
             'status' => 'ok',
@@ -91,6 +97,11 @@ class Jwt extends Base
         $post['reg_code'] = uniqid();
         $user = model_jwt::rcv_user($post);
         //self::log($post['reg_code'],'main');
+        Email::send([
+            'email' => $post['email'],
+            'subject' => 'Восстановление пароля в сервисе 152-ФЗ',
+            'text' => 'Для продолжения восстановления пройдите по ссылке: <a href="https://client.test152.ru/approve/'.$post['reg_code'].'"></a>',
+        ]);
         if($user){
             echo json_encode([
                 'status' => 'ok',
