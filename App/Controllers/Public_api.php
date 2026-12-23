@@ -35,7 +35,7 @@ class Public_api extends Base
             $mail->Host       = 'smtp.yandex.ru';
             $mail->SMTPAuth   = true;
             $mail->Username   = 'postadmin@152-фз.рус';
-            $mail->Password   = 'вryqeyeuqzycaqxny';
+            $mail->Password   = 'ryqeyeuqzycaqxny';
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = 465;
             $mail->CharSet    = 'UTF-8';
