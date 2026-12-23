@@ -121,10 +121,10 @@ class Api extends Base
         $balance = Balance::calc_balance($main_data['user_id']);
         $check_qty = false;
         $check_amount = false;
-        if($balance['pack_'.$post['check_type']] > 0){
+        if(!empty($balance['pack_'.$post['check_type']]) and $balance['pack_'.$post['check_type']] > 0){
             $check_qty = true;
         }
-        if($balance['amount'] >= $prices[$post['check_type']]){
+        if(!empty($balance['amount']) and $balance['amount'] >= $prices[$post['check_type']]){
             $check_amount = true;
         }
         return ['status' => 'ok', 'check_qty' => $check_qty, 'check_amount' => $check_amount];
