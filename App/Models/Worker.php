@@ -7,6 +7,7 @@ use App\Models\Full_check;
 use App\Models\Result;
 use App\Models\Balance;
 use App\Models\Site;
+use App\Models\Email;
 
 use App\Models\SiteCheck\SiteCheck;
 
@@ -23,7 +24,7 @@ class Worker extends Base
             $site_ids[] = $j['site_id'];
         }
 
-        $stmt = static::$pdo->prepare("SELECT s.id,s.url,s.user_id,u.inn FROM sites s
+        $stmt = static::$pdo->prepare("SELECT s.id,s.url,s.user_id,u.inn,u.email FROM sites s
         LEFT JOIN users u ON s.user_id = u.id
         WHERE s.id IN (".implode(',',$site_ids).")");
         $stmt->execute();
@@ -67,6 +68,13 @@ class Worker extends Base
                 $stmt = static::$pdo->prepare("DELETE FROM check_queue WHERE id=:id");
                 $stmt->execute(['id' => $j['id']]);
                 $work_result .= 'site-'.$s['id'].', check: '.$j['check_type'].' - ok'.PHP_EOL;
+                if(!empty($s['email'])){
+                    Email::send([
+                        'email' => $s['email'],
+                        'subject' => 'Проверка сайта завершена',
+                        'text' => 'Проверка сайта '.$s['url'].' по '.($j['check_type'] == '152' ? '152-ФЗ' : 'безопасности').' - завершена. Результат в личном кабинете.',
+                    ]);
+                }
             } else {
                 // error
                 $stmt = static::$pdo->prepare("UPDATE check_queue SET status = 2 WHERE id=:id");
