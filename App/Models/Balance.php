@@ -224,4 +224,8 @@ class Balance extends Base
             $result = $stmt->fetch();
         return $result;
     }
+
+    public static function get_from_autopay(){
+        return true;
+    }
 }

@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 use App\Models\Queue;
 use App\Models\Worker;
+use App\Models\Periodic;
+use App\Models\Balance;
 
 class Cron extends Base
 {
@@ -17,4 +19,38 @@ class Cron extends Base
         if(!empty($result)) echo $result;
     }
 
+    public static function periodic(){
+        $prices = Balance::get_prices();
+        $sites_week_152 = Periodic::get_by_week('152');
+        $sites_week_sec = Periodic::get_by_week('sec');
+        $sites_month_152 = Periodic::get_by_month('152');
+        $sites_month_sec = Periodic::get_by_month('sec');
+        $arr['152'] = array_merge($sites_month_152,$sites_week_152);
+        $arr['sec'] = array_merge($sites_month_sec,$sites_week_sec);
+
+        if(!empty($arr)){
+            foreach($arr as $check_type => $sites){
+                foreach($sites as $s){
+                    $b = Balance::calc_balance($s['user_id']);
+                    if($b['pack_'.$check_type] < 0){
+                        if($b['amount'] < $prices[$check_type]){
+                            $auto = Balance::get_from_autopay();
+                            if(!$auto) continue;
+                        } else {
+                            Balance::payment_from_balance([
+                                'user_id' => $s['user_id'],
+                                'amount' => $prices[$check_type],
+                                'check_type' => $check_type,
+                            ]);
+                        }
+                    }
+                    Queue::add_job([
+                        'site_id' => $s['id'],
+                        'check_type' => $check_type,
+                    ]);
+                    Balance::calc_balance($s['user_id']);
+                }
+            }
+        }
+    }
 }

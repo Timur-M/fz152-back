@@ -93,6 +93,24 @@ class Worker extends Base
     }
 
     
+    public static function clean_old_results(){
+        $stmt = static::$pdo->prepare("WITH ranked AS (
+            SELECT id,
+                ROW_NUMBER() OVER (
+                    PARTITION BY site_id
+                    ORDER BY id DESC
+                ) AS rn
+            FROM check_results
+            )
+            SELECT id FROM ranked WHERE rn > 2;
+        ");
+        $stmt->execute();
+        $ids_result = $stmt->fetchAll();
 
+        if(!empty($ids_result)){
+            foreach($ids_result as $i) $ids[] = $i['id'];
+            $stmt = static::$pdo->prepare("DELETE FROM check_results WHERE id IN (".implode(',',$ids).")");
+        }
+    }
     
 }
