@@ -86,4 +86,11 @@ class Admin_site extends Base
         return true;
     }
     
+    public static function get_law_change(){
+        self::connect();
+        $stmt = static::$pdo->prepare("SELECT id,user_id FROM sites WHERE is_check_law_change = 1 AND is_removed = 0");
+        $stmt->execute();
+        $result = $stmt->fetchAll();
+        return $result;
+    }
 }
